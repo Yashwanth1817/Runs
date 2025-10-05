@@ -1,0 +1,30 @@
+name: Cache Demo
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  cache-dependencies:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the repo
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Prime the cache
+      - name: Prime cache 0c7ef5a
+        id: prime-cache-0c7ef5a
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: cache-0c7ef5a
+
+      # Step 3: Show cache status
+      - name: Echo cache result
+        run: echo "Cache hit: ${{ steps.prime-cache-0c7ef5a.outputs.cache-hit }}"
